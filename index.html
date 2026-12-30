@@ -119,6 +119,7 @@ be available in pre-built or pre-configured packages.</p>
 <li><p><a class="reference external" href="http://proj.org/">PROJ</a> optional but forget about mapping capabilities if absent.</p></li>
 <li><p><a class="reference external" href="http://shapelib.maptools.org/">Shapelib</a> optional but forget about mapping capabilities if absent.</p></li>
 <li><p><a class="reference external" href="https://libexpat.github.io/">Expat</a> optional but helps implement IDLffXMLSAX parser objects.</p></li>
+<li><p><a class="reference external" href="https://curl.se/libcurl/">libcurl</a> 7.32 or later is optional. With Expat and libcurl, <code class="docutils literal notranslate"><span class="pre">parser-&gt;ParseFile,</span> <span class="pre">url,</span> <span class="pre">/URL</span></code> streams HTTP and HTTPS into IDLffXMLSAX. CMake detects libcurl automatically. Use <code class="docutils literal notranslate"><span class="pre">-DCURL=OFF</span></code> or set <code class="docutils literal notranslate"><span class="pre">WITH_CURL=OFF</span></code> for <code class="docutils literal notranslate"><span class="pre">scripts/build_gdl.sh</span></code> to disable URL input.</p></li>
 <li><p><a class="reference external" href="https://en.wikipedia.org/wiki/Message_Passing_Interface">MPI</a> optional but provides clustering facilities.</p></li>
 <li><p><a class="reference external" href="https://www.python.org/">Python</a>/<a class="reference external" href="http://www.numpy.org/">NumPy</a> optional but add python bridge and jupyter notebook.</p></li>
 <li><p><a class="reference external" href="https://www.unidata.ucar.edu/software/udunits/">udunits</a> optional, units conversion</p></li>
@@ -126,6 +127,12 @@ be available in pre-built or pre-configured packages.</p>
 <li><p><a class="reference external" href="https://confluence.ecmwf.int/display/ECC/ecCodes+Home">ecCodes</a> optional, for GRIB support.</p></li>
 <li><p><a class="reference external" href="https://www.gnu.org/software/glpk/">GLPK</a> optional, provides the SIMPLEX command.</p></li>
 </ul>
+<p>With <code class="docutils literal notranslate"><span class="pre">IDLffXMLSAX</span></code>, <code class="docutils literal notranslate"><span class="pre">StopParsing</span></code> cancels file and URL input immediately. An
+in-memory <code class="docutils literal notranslate"><span class="pre">/XML_STRING</span></code> continues through the document, including any errors.
+The parser skips external entities and external DTDs. It uses available DTD
+declarations to report undeclared elements and ignorable whitespace. Full DTD
+and XML Schema validation are unavailable. <code class="docutils literal notranslate"><span class="pre">SCHEMA_CHECKING</span></code> stores the
+requested level for compatibility.</p>
 <p>Besides, for optimal use (speed mainly), GDL incorporates slightly edited code of</p>
 <ul class="simple">
 <li><p><a class="reference external" href="https://sourceforge.net/projects/plplot/">plplot</a> of which we keep only a bare minimum (and patched for bugs as the projects seems unmaintained now).</p></li>
